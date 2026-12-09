@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and let $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ be a Hermitian circulant with $a_0=0$.",
+      "id": "circulant-domain",
+      "lean_fragment": "  ∀ (n : ℕ) [NeZero n], 2 ≤ n → ∀ a : ZMod n → ℂ, a 0 = 0 → (circulant a)ᵀ.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices are indexed by $\\mathbb{Z}/n\\mathbb{Z}$, with $A_{jk}=a_{k-j}$ and $a_j\\in\\mathbb{C}$.",
+      "id": "circulant-index",
+      "lean_fragment": "∀ a : ZMod n → ℂ, a 0 = 0 → (circulant a)ᵀ.IsHermitian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Property T requires $|A_{jk}|=1$ whenever $A_{jk}\\ne 0$.",
+      "id": "property-t",
+      "lean_fragment": "  ∀ j k, A j k ≠ 0 → ‖A j k‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Universal perfect state transfer means that for every ordered pair $(u,v)$ there exists a real time $t$ such that $|U(t)_{v,u}|=1$, where $U(t)=\\exp(-\\mathrm{i}tA)$.",
+      "id": "universal-transfer",
+      "lean_fragment": "  ∀ u v, ∃ t : ℝ, ‖(NormedSpace.exp (t • ((-Complex.I) • A))) v u‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrices $A$ and $B$ are switching equivalent if their index sets have the same size and there is a monomial matrix $M$ with $MA=BM$. Here $M$ is a permutation matrix times an invertible complex diagonal matrix.",
+      "id": "switching",
+      "lean_fragment": "  ∃ (σ : κ ≃ ι) (d : ι → ℂ), (∀ i, d i ≠ 0) ∧\n    (σ.toPEquiv.toMatrix : Matrix κ ι ℂ) * diagonal d * A =\n      B * ((σ.toPEquiv.toMatrix : Matrix κ ι ℂ) * diagonal d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $A$ be switching equivalent to $K_2=\\operatorname{Circ}(0,1)$ or to the oriented triangle $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$?",
+      "id": "two-switching-classes",
+      "lean_fragment": "    ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.K2 ∨\n      ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.orientedTriangle",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and let $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ be a Hermitian circulant with $a_0=0$. Suppose $A$ has property T and universal perfect state transfer. Must $A$ be switching equivalent to $K_2=\\operatorname{Circ}(0,1)$ or to the oriented triangle $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$?\n\nThis is Conjecture 1 of Connelly et al., read together with the introduction, which lists both circulants as the conjectured set of examples.",
+      "id": "whole-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n], 2 ≤ n → ∀ a : ZMod n → ℂ, a 0 = 0 → (circulant a)ᵀ.IsHermitian →\n    ConnellyPropertyT.PropertyT (circulant a)ᵀ → ConnellyPropertyT.UPST (circulant a)ᵀ →\n    ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.K2 ∨\n      ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.orientedTriangle",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the first-row convention and makes the order, loopless Hermitian domain, entrywise gain condition, pair-dependent transfer time and switching disjunction explicit. A separately cited three-vertex counterexample refutes that proposition.",
+      "credit": "Erin Connelly, Nathaniel Grammel, Michael Kraut, Luis Serazo and Christino Tamon posed the conjecture in arXiv:1701.04145v2. TrureTuring (The Omega Institute) supplies the disproof at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The conjecture tests whether requiring unit magnitude on each present edge forces universal transfer circulants into the two switching classes named in the introduction.",
+      "statement": "Let $n\\ge 2$ be an integer and let $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ be a Hermitian circulant with $a_0=0$. Suppose $A$ has property T and universal perfect state transfer. Must $A$ be switching equivalent to $K_2=\\operatorname{Circ}(0,1)$ or to the oriented triangle $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$?\n\nThis is Conjecture 1 of Connelly et al., read together with the introduction, which lists both circulants as the conjectured set of examples.",
+      "title": "Connelly et al.’s Property T Circulant Conjecture for Universal Perfect State Transfer"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定循环矩阵首行约定，明确阶数、无自环厄米条件、逐项增益、依赖有序顶点对的时间及切换等价析取。固定引用给出三阶反例。",
+      "credit": "Erin Connelly、Nathaniel Grammel、Michael Kraut、Luis Serazo 和 Christino Tamon 在 arXiv:1701.04145v2 提出猜想。TrureTuring（The Omega Institute）在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 给出否证。",
+      "motivation": "猜想询问在每条实际存在的边取单位模复权时，普适完美态转移是否将循环图限制在引言所列的两个切换等价类中。",
+      "statement": "任取整数 $n\\ge 2$，设 $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ 是满足 $a_0=0$ 的厄米循环矩阵。若 $A$ 具有性质 T 和普适完美态转移性质，它是否必与 $K_2=\\operatorname{Circ}(0,1)$ 或有向三角形 $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$ 切换等价？\n\n这里将 Connelly 等人的猜想 1 与论文引言合读。引言将上述两个循环矩阵列为猜想中的全部例子。",
+      "title": "Connelly 等人的性质 T 循环图普适完美态转移猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172122-F029-ConnellyPropertyTCirculantUniversalTransfer",
+  "review_scope": {
+    "boundary_cases": "Order two is included with the unit edge as a benchmark, and the loopless requirement forces the full diagonal to vanish. For an equal source and destination, time zero is permitted by the fixed real-time definition.",
+    "correspondence": {
+      "conclusion": "The proposition asserts switching equivalence to the order-two edge or the order-three oriented triangle for each admissible matrix.",
+      "correspondence": "The transpose converts the Mathlib circulant convention to the paper's first row. The zero coefficient, Hermitian type, modulus test, pair-dependent time, monomial intertwiner and disjunction appear explicitly in Target.lean.",
+      "definitions": "Use the first-row convention and the monomial intertwiner of §2 on page 3, entrywise property T from §8, and the real-time walk and ordered-pair transfer from pages 1 and 5.",
+      "hypotheses": "The fixed reading ranges over orders at least two, loopless Hermitian circulants over the complex numbers, and assumes both property T and universal perfect state transfer.",
+      "reviewer": "site-review--14Rva4SizDaKwP_-n9Hue-jhnIKIYk7h68RvRpmLZk",
+      "scope": "The target formalizes the archived graph-scope reading of the arXiv version, including the order and loopless restrictions and the two benchmark classes. The later Lean disproof belongs to the pinned TrureTuring declaration.",
+      "source_statement": "Read §8 Conjecture 1 on page 15 together with the final conjecture paragraph of §1 on page 2. That paragraph names both benchmark circulants."
+    },
+    "dependencies": "The target imports Mathlib for circulants, Hermitian matrices, operator-norm matrix exponentials, finite index equivalences, permutation matrices and diagonal matrices. The disproof cites the separately pinned TrureTuring result.",
+    "domains": "Use n in the natural numbers with 2 ≤ n, vertices in ZMod n, complex entries, and real transfer times. The index equivalence in switching enforces equal finite orders.",
+    "nonvacuity": "The order-two unit edge has off-diagonal perfect transfer at time π/2 and diagonal transfer at time zero. The pinned three-vertex witness also inhabits all the antecedents.",
+    "preparer": "site-publication-1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
+    "reviewer": "site-review--14Rva4SizDaKwP_-n9Hue-jhnIKIYk7h68RvRpmLZk",
+    "source_sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab",
+    "target_digest": "741657c8adcf6fb3e8f56dfb94504fd5174b6fc900ac699e0af9850814bb5f77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erin Connelly",
+      "Nathaniel Grammel",
+      "Michael Kraut",
+      "Luis Serazo",
+      "Christino Tamon"
+    ],
+    "locator": "§8, Conjecture 1, p. 15. The closing paragraph of §1 on p. 2 names both examples. Definitions are on pp. 1 and 3.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring (The Omega Institute) refutes the conjecture in D5.S3.Quantum.Dynamics.PropertyTCirculantUniversalTransfer.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. Its witness is a loopless Hermitian circulant of order three with property T and universal perfect state transfer, outside both named switching classes.",
+    "revision": "1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
+    "sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab"
+  },
+  "source_digest": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab",
+  "sources": {
+    "README.md": {
+      "sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- Property T requires every nonzero adjacency entry to have modulus one. -/\ndef ConnellyPropertyT.PropertyT {ι : Type*} (A : Matrix ι ι ℂ) : Prop :=\n  ∀ j k, A j k ≠ 0 → ‖A j k‖ = 1\n\n/-- Every ordered pair of vertices admits a real time with perfect state transfer. -/\nnoncomputable def ConnellyPropertyT.UPST {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) : Prop :=\n  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  ∀ u v, ∃ t : ℝ, ‖(NormedSpace.exp (t • ((-Complex.I) • A))) v u‖ = 1\n\n/-- Switching means intertwining the adjacency matrices by a monomial matrix. -/\ndef ConnellyPropertyT.SwitchingEquivalent {ι κ : Type*}\n    [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]\n    (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) : Prop :=\n  ∃ (σ : κ ≃ ι) (d : ι → ℂ), (∀ i, d i ≠ 0) ∧\n    (σ.toPEquiv.toMatrix : Matrix κ ι ℂ) * diagonal d * A =\n      B * ((σ.toPEquiv.toMatrix : Matrix κ ι ℂ) * diagonal d)\n\n/-- The transpose implements the paper's first-row convention a(k - j). -/\nnoncomputable def ConnellyPropertyT.K2 : Matrix (ZMod 2) (ZMod 2) ℂ :=\n  (circulant (![0, 1] : ZMod 2 → ℂ))ᵀ\n\nnoncomputable def ConnellyPropertyT.orientedTriangle : Matrix (ZMod 3) (ZMod 3) ℂ :=\n  (circulant (![0, -Complex.I, Complex.I] : ZMod 3 → ℂ))ᵀ\n\n/-- Conjecture 1 (arXiv:1701.04145v2, p. 15), with the two examples in the introduction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n], 2 ≤ n → ∀ a : ZMod n → ℂ, a 0 = 0 → (circulant a)ᵀ.IsHermitian →\n    ConnellyPropertyT.PropertyT (circulant a)ᵀ → ConnellyPropertyT.UPST (circulant a)ᵀ →\n    ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.K2 ∨\n      ConnellyPropertyT.SwitchingEquivalent (circulant a)ᵀ ConnellyPropertyT.orientedTriangle\n",
+    "state": "preparing",
+    "target_digest": "741657c8adcf6fb3e8f56dfb94504fd5174b6fc900ac699e0af9850814bb5f77"
+  },
+  "target_id": "proposition"
+}
