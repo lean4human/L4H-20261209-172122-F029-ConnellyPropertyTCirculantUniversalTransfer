@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172122-F029-ConnellyPropertyTCirculantUniversalTransfer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer and let $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ be a Hermitian circulant with $a_0=0$. Suppose $A$ has property T and universal perfect state transfer. Must $A$ be switching equivalent to $K_2=\\operatorname{Circ}(0,1)$ or to the oriented triangle $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$?\n\nThis is Conjecture 1 of Connelly et al., read together with the introduction, which lists both circulants as the conjectured set of examples.",
+          "title": "Connelly et al.’s Property T Circulant Conjecture for Universal Perfect State Transfer",
+          "value": "The conjecture asks which circulants can transfer a state perfectly between every pair of vertices when every present edge has unit magnitude and arbitrary complex phase."
+        },
+        "zh": {
+          "statement": "任取整数 $n\\ge 2$，设 $A=\\operatorname{Circ}(a_0,\\ldots,a_{n-1})$ 是满足 $a_0=0$ 的厄米循环矩阵。若 $A$ 具有性质 T 和普适完美态转移性质，它是否必与 $K_2=\\operatorname{Circ}(0,1)$ 或有向三角形 $\\operatorname{Circ}(0,-\\mathrm{i},\\mathrm{i})$ 切换等价？\n\n这里将 Connelly 等人的猜想 1 与论文引言合读。引言将上述两个循环矩阵列为猜想中的全部例子。",
+          "title": "Connelly 等人的性质 T 循环图普适完美态转移猜想",
+          "value": "该猜想问，当每条实际存在的边权都具有单位模且相位可任意取值时，哪些循环图能在每对顶点之间实现完美态转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erin Connelly",
+          "Nathaniel Grammel",
+          "Michael Kraut",
+          "Luis Serazo",
+          "Christino Tamon"
+        ],
+        "locator": "§8, Conjecture 1, p. 15. The closing paragraph of §1 on p. 2 names both examples. Definitions are on pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring (The Omega Institute) refutes the conjecture in D5.S3.Quantum.Dynamics.PropertyTCirculantUniversalTransfer.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. Its witness is a loopless Hermitian circulant of order three with property T and universal perfect state transfer, outside both named switching classes.",
+        "revision": "1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
+        "sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab"
+      },
+      "state": "preparing",
+      "target_digest": "741657c8adcf6fb3e8f56dfb94504fd5174b6fc900ac699e0af9850814bb5f77"
+    }
+  }
 }
