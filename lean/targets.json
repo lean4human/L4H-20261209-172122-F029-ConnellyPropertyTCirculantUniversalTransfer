@@ -24,6 +24,30 @@
           "value": "该猜想问，当每条实际存在的边权都具有单位模且相位可任意取值时，哪些循环图能在每对顶点之间实现完美态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included with the unit edge as a benchmark, and the loopless requirement forces the full diagonal to vanish. For an equal source and destination, time zero is permitted by the fixed real-time definition.",
+        "correspondence": {
+          "conclusion": "The proposition asserts switching equivalence to the order-two edge or the order-three oriented triangle for each admissible matrix.",
+          "correspondence": "The transpose converts the Mathlib circulant convention to the paper's first row. The zero coefficient, Hermitian type, modulus test, pair-dependent time, monomial intertwiner and disjunction appear explicitly in Target.lean.",
+          "definitions": "Use the first-row convention and the monomial intertwiner of §2 on page 3, entrywise property T from §8, and the real-time walk and ordered-pair transfer from pages 1 and 5.",
+          "hypotheses": "The fixed reading ranges over orders at least two, loopless Hermitian circulants over the complex numbers, and assumes both property T and universal perfect state transfer.",
+          "reviewer": "site-review--14Rva4SizDaKwP_-n9Hue-jhnIKIYk7h68RvRpmLZk",
+          "scope": "The target formalizes the archived graph-scope reading of the arXiv version, including the order and loopless restrictions and the two benchmark classes. The later Lean disproof belongs to the pinned TrureTuring declaration.",
+          "source_statement": "Read §8 Conjecture 1 on page 15 together with the final conjecture paragraph of §1 on page 2. That paragraph names both benchmark circulants."
+        },
+        "dependencies": "The target imports Mathlib for circulants, Hermitian matrices, operator-norm matrix exponentials, finite index equivalences, permutation matrices and diagonal matrices. The disproof cites the separately pinned TrureTuring result.",
+        "domains": "Use n in the natural numbers with 2 ≤ n, vertices in ZMod n, complex entries, and real transfer times. The index equivalence in switching enforces equal finite orders.",
+        "evidence": {
+          "audit_sha256": "1d8ab9dfaf850178af9adaec4e0945e26765ec186c9dca8c31897d8ded073fac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c6fc0d28690872e9710a2e36bb5461f1fad274ce282377e34b48fa9b56fae0d"
+        },
+        "nonvacuity": "The order-two unit edge has off-diagonal perfect transfer at time π/2 and diagonal transfer at time zero. The pinned three-vertex witness also inhabits all the antecedents.",
+        "preparer": "site-publication-1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
+        "reviewer": "site-review--14Rva4SizDaKwP_-n9Hue-jhnIKIYk7h68RvRpmLZk",
+        "source_sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab",
+        "target_digest": "741657c8adcf6fb3e8f56dfb94504fd5174b6fc900ac699e0af9850814bb5f77"
+      },
       "source": {
         "authors": [
           "Erin Connelly",
@@ -38,7 +62,7 @@
         "revision": "1554cbe3026837b17bd4c2f8ae9dafbd93f3eb83",
         "sha256": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "741657c8adcf6fb3e8f56dfb94504fd5174b6fc900ac699e0af9850814bb5f77"
     }
   }
