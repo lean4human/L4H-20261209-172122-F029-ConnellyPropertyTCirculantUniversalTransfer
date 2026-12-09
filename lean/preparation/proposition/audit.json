@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes order two and supplies the nonzero modulus required for ZMod n. The zeroth coefficient determines the entire diagonal.",
+      "clause": "circulant-domain",
+      "conclusion": "Every such adjacency satisfying the two next predicates enters the same switching disjunction in the target.",
+      "definitions": "The function a is the first row of the resulting circulant, with Hermitian adjacency as in the paper's preliminaries.",
+      "dependencies": "Mathlib supplies natural numbers, ZMod, complex matrices, transpose and the Hermitian predicate for the displayed domain.",
+      "hypotheses": "The target assumes a 0 = 0 and Hermitian symmetry of the full transposed circulant, permitting arbitrary complex coefficients subject to the remaining hypotheses.",
+      "nonvacuity": "The first row (0, 1) defines the order-two unit edge and supplies an instance of this matrix domain.",
+      "quantifiers": "For each natural n with 2 ≤ n, the target quantifies over all functions a from ZMod n to ℂ.",
+      "scope_and_credit": "The loopless and size restrictions follow the fixed archive reading of Connelly et al.'s complex unit gain graph question on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When j equals k the index is zero. When j is greater than k the subtraction wraps in the finite cyclic type.",
+      "clause": "circulant-index",
+      "conclusion": "The matrix used in the later hypotheses and switching conclusion is exactly the transposed circulant built from that row.",
+      "definitions": "The paper's Circ convention is A at row j and column k equal to a at k minus j. Transposing Mathlib's circulant implements that convention.",
+      "dependencies": "Target.lean uses Mathlib's circulant and transpose, with the first-row difference recorded on line 27 and used on line 36.",
+      "hypotheses": "The coefficients a j range over complex numbers and use the same modular vertex type as both matrix indices.",
+      "nonvacuity": "For row zero, the coefficient at column k is a k, so the ordered benchmark rows represent the intended matrices.",
+      "quantifiers": "Rows and columns range over ZMod n, so the first-row coefficient index k minus j is computed modulo n.",
+      "scope_and_credit": "This indexing convention is the authors' definition in §2, page 3, and is shared by the archived upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries satisfy the implication vacuously, including the diagonal of a loopless adjacency and any missing edges.",
+      "clause": "property-t",
+      "conclusion": "Every present adjacency entry must have unit modulus. The overall theorem would apply the switching conclusion to matrices with this property.",
+      "definitions": "Complex absolute value is represented by the norm of the complex entry, and unit magnitude is expressed by equality to one.",
+      "dependencies": "Mathlib supplies the complex norm and matrix application used in the PropertyT definition.",
+      "hypotheses": "The nonzero-entry condition is the antecedent of the modulus implication. Property T is an independent hypothesis of the target.",
+      "nonvacuity": "The unit edge and the oriented triangle have nonzero entries among 1 and plus or minus i, each of modulus one.",
+      "quantifiers": "For all row and column indices j and k, the modulus requirement applies whenever the corresponding entry is nonzero.",
+      "scope_and_credit": "Connelly et al. define property T on page 15 for all nonzero adjacency coefficients, with arbitrary complex unit phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All ordered pairs include u equal to v, for which the identity propagator at time zero gives unit diagonal magnitude.",
+      "clause": "universal-transfer",
+      "conclusion": "For each pair, the entry at the chosen time has norm one, which expresses transfer from u to v with unit amplitude magnitude.",
+      "definitions": "The matrix exponential uses the complex generator −iA and real scaling by t. The observed entry is row v and column u.",
+      "dependencies": "The four local L² operator-norm instances support the matrix exponential. The upstream propagator expands to the same generator and exponential.",
+      "hypotheses": "Universal transfer is a separate hypothesis of the target. Its definition involves complex entry norms in the chosen matrix exponential.",
+      "nonvacuity": "The unit edge transfers between distinct vertices at time π/2 and returns unit diagonal magnitude at time zero.",
+      "quantifiers": "For every ordered pair of vertices u and v there exists a real t, with t chosen after the pair.",
+      "scope_and_credit": "Page 1 gives the walk and source–destination convention. Page 5 Theorem 2 uses real times. Page 3 discusses the sets used to select positive minima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different orders prohibit an index equivalence. For equal labels the identity equivalence and diagonal ones witness reflexive switching.",
+      "clause": "switching",
+      "conclusion": "The equation is MA = BM. It identifies the same adjacency after an invertible monomial change of labels and coordinates.",
+      "definitions": "The matrix M is the permutation matrix of the equivalence times the complex diagonal matrix built from d, whose entries are all nonzero.",
+      "dependencies": "The finite index equivalence gives the permutation matrix, and Mathlib supplies diagonal matrices and multiplication.",
+      "hypotheses": "The equivalence enforces equal orders. Invertibility of the diagonal is implemented by the pointwise nonzero premise.",
+      "nonvacuity": "Taking M to be the identity witnesses switching equivalence of each benchmark with itself.",
+      "quantifiers": "For the given A and B, there exist an equivalence from B's index type to A's and a diagonal coefficient function.",
+      "scope_and_credit": "The monomial definition and multiplication order agree with Connelly et al., §2 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order mismatch prevents switching to the corresponding benchmark. Order two and order three are both inside the quantified domain.",
+      "clause": "two-switching-classes",
+      "conclusion": "The Lean disjunction asserts that the input lies in at least one of the two stated switching classes.",
+      "definitions": "K₂ is the order-two circulant with row (0, 1). The oriented triangle has order three and row (0, −i, i).",
+      "dependencies": "The benchmark definitions instantiate the same transposed circulant convention and the two alternatives use the same switching predicate.",
+      "hypotheses": "The two alternatives share the same input adjacency, which satisfies the domain restrictions, property T and universal transfer.",
+      "nonvacuity": "Both benchmark matrices exhibit the intended transfer phenomenon, as the introduction records, and each switches to itself.",
+      "quantifiers": "The disjunction is tested for each admissible n and first row a. Each alternative separately quantifies its switching data.",
+      "scope_and_credit": "Conjecture 1 on page 15 names the triangle. The introduction on page 2 also names K₂, giving the frozen combined reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum order is included and the statement quantifies all higher admissible orders. The disjunction uses the original two benchmark orders.",
+      "clause": "whole-conjecture",
+      "conclusion": "The frozen proposition is the positive classification conjecture. The separately cited result proves its negation.",
+      "definitions": "The predicates used in the implication are the frozen definitions of circulant, Hermitian adjacency, property T, universal transfer and switching.",
+      "dependencies": "The target depends on Mathlib definitions. Solution.lean imports the pinned TrureTuring module to discharge the opposite direction through result.",
+      "hypotheses": "The full antecedent comprises n at least two, vanishing zeroth coefficient, Hermitian symmetry, the unit-gain condition and universal transfer.",
+      "nonvacuity": "The two benchmark classes and the pinned order-three witness supply matrices in the stated domain, including one outside both classes.",
+      "quantifiers": "The target universally quantifies order and coefficients, then assumes the hypotheses and asserts the two-class conclusion for that input.",
+      "scope_and_credit": "The open-question registration credits the five paper authors. The fixed Lean disproof is attributed to TrureTuring at the cited commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c6fc0d28690872e9710a2e36bb5461f1fad274ce282377e34b48fa9b56fae0d",
+  "repository": "lean4human/L4H-20261209-172122-F029-ConnellyPropertyTCirculantUniversalTransfer",
+  "reviewer_operation": "site-review--14Rva4SizDaKwP_-n9Hue-jhnIKIYk7h68RvRpmLZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README poses the whole conjecture under the archived reading of §8 and §1. The reviewed clauses cover order, complex Hermitian loopless circulants and their indexing, every nonzero entry, each ordered pair and its real transfer time, monomial switching and the full disjunction of benchmark classes. The Lean target retains the positive direction and uses those predicates on the same matrix. The paper attribution and the separately pinned disproof appear with their respective versioned coordinates.",
+  "source_digest": "dad2537124e9342393a5da4e4209a561a24a73cd97fe7bbb59231c9b1ee76bab",
+  "target_id": "proposition"
+}
